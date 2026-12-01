@@ -1,0 +1,12 @@
+description: "A Swift package with foundational types for percentages."
+homepage: "https://rule.codes"
+topics:
+  - decimal
+  - domain-modeling
+  - percentage
+  - swift
+  - type-safe
+  - types
+readme:
+  family: E
+layer: atoms
