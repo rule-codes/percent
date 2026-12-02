@@ -15,7 +15,6 @@ let package = Package(
         .library(name: "Percent", targets: ["Percent"]),
 
         .library(name: "Percent Foundation Integration", targets: ["Percent Foundation Integration"]),
-        .library(name: "Percent Test Support", targets: ["Percent Test Support"]),
     ],
     dependencies: [],
     targets: [
@@ -32,18 +31,10 @@ let package = Package(
             ],
             path: "Sources/Percent Foundation Integration"
         ),
-        .target(
-            name: "Percent Test Support",
-            dependencies: [
-                .target(name: "Percent")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Percent Tests",
             dependencies: [
                 .target(name: "Percent"),
-                .target(name: "Percent Test Support"),
                 .target(name: "Percent Foundation Integration"),
             ],
             path: "Tests/Percent Tests"
