@@ -1,4 +1,4 @@
-public struct Percentage: Hashable, Codable {
+public struct Percentage: Hashable {
 
     public let rawValue: Double
 
@@ -69,6 +69,11 @@ extension Percentage {
         lhs = lhs / rhs
     }
 }
+
+// Embedded Swift has no Codable.
+#if !hasFeature(Embedded)
+extension Percentage: Swift::Codable {}
+#endif
 
 extension Percentage: Swift::Comparable {
 
