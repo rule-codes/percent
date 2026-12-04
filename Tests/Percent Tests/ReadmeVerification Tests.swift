@@ -10,7 +10,7 @@ enum `ReadmeVerification Tests` {}
 
 extension `ReadmeVerification Tests` {
     @Suite
-    struct `Percentages support construction arithmetic conversion and ordering` {
+    struct `Percents support construction arithmetic conversion and ordering` {
 
         @Test
         func `Discounts combine and apply to a price`() throws {
@@ -48,8 +48,8 @@ extension `ReadmeVerification Tests` {
         @Test
         func `Initializers preserve whole and fractional percentage values`() throws {
 
-            let p3 = Percentage(75)
-            let p4 = Percentage(33.33)
+            let p3 = Percent(75)
+            let p4 = Percent(33.33)
 
             #expect(p3.rawValue == 75)
             #expect(p4.rawValue == 33.33)
@@ -58,7 +58,7 @@ extension `ReadmeVerification Tests` {
         @Test
         func `Fraction initializers scale the fraction by one hundred`() throws {
 
-            let p5 = Percentage(fraction: 0.5)
+            let p5 = Percent(fraction: 0.5)
 
             #expect(p5.rawValue == 50)
         }
@@ -66,8 +66,8 @@ extension `ReadmeVerification Tests` {
         @Test
         func `Integer and floating point literals preserve percentage values`() throws {
 
-            let p6: Percentage = 50
-            let p7: Percentage = 25.5
+            let p6: Percent = 50
+            let p7: Percent = 25.5
 
             #expect(p6.rawValue == 50)
             #expect(p7.rawValue == 25.5)
@@ -114,7 +114,7 @@ extension `ReadmeVerification Tests` {
         }
 
         @Test
-        func `Percentages scale integer quantities`() throws {
+        func `Percents scale integer quantities`() throws {
 
             let intResult = 50%.of(200)
 
@@ -122,7 +122,7 @@ extension `ReadmeVerification Tests` {
         }
 
         @Test
-        func `Percentages scale floating point quantities`() throws {
+        func `Percents scale floating point quantities`() throws {
 
             let floatResult = 50%.of(250.5)
 
@@ -165,7 +165,7 @@ extension `ReadmeVerification Tests` {
         @Test
         func `Random percentages stay inside the requested range`() throws {
 
-            let random = Percentage.random(in: 10% ... 20%)
+            let random = Percent.random(in: 10% ... 20%)
 
             #expect(random >= 10%)
             #expect(random <= 20%)
@@ -176,7 +176,7 @@ extension `ReadmeVerification Tests` {
             func `Core Graphics values preserve fractional percentages`() throws {
 
                 let cgFloat: CGFloat = 50.5
-                let p1 = Percentage(cgFloat)
+                let p1 = Percent(cgFloat)
 
                 #expect(p1.rawValue == 50.5)
             }
@@ -186,13 +186,13 @@ extension `ReadmeVerification Tests` {
         func `Integer values initialize percentages without scaling`() throws {
 
             let int = 75
-            let p2 = Percentage(int)
+            let p2 = Percent(int)
 
             #expect(p2.rawValue == 75)
         }
 
         @Test
-        func `Percentages scale integer and floating point quantities consistently`() throws {
+        func `Percents scale integer and floating point quantities consistently`() throws {
 
             let intValue: Int = 200
             let intResult = 50%.of(intValue)
@@ -231,17 +231,17 @@ extension `ReadmeVerification Tests` {
 
 extension `ReadmeVerification Tests` {
     @Suite
-    struct `Percentage is additive but not Numeric` {
+    struct `Percent is additive but not Numeric` {
 
         @Test
         func `Zero is the additive identity`() {
-            #expect(Percentage.zero + 12.5% == 12.5%)
+            #expect(Percent.zero + 12.5% == 12.5%)
         }
 
         @Test
         func `The multiplicative identity is one hundred percent`() {
             #expect(12.5% * 100% == 12.5%)
-            #expect(!(Percentage.self is any Numeric.Type))
+            #expect(!(Percent.self is any Numeric.Type))
         }
     }
 }

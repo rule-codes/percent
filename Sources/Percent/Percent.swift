@@ -1,4 +1,4 @@
-public struct Percentage: Hashable {
+public struct Percent: Hashable {
 
     public let rawValue: Double
 
@@ -15,7 +15,7 @@ public struct Percentage: Hashable {
     }
 }
 
-extension Percentage {
+extension Percent {
 
     public var fraction: Double { rawValue / 100 }
 
@@ -36,30 +36,31 @@ extension Percentage {
     }
 }
 
-extension Percentage {
+extension Percent {
 
     public static func random(in range: ClosedRange<Self>) -> Self {
         self.init(fraction: .random(in: range.lowerBound.fraction...range.upperBound.fraction))
     }
 }
 
-prefix operator -
-
-public prefix func - (percentage: Percentage) -> Percentage {
-    Percentage(-percentage.rawValue)
-}
-
 postfix operator %
 
-public postfix func % (value: Double) -> Percentage {
-    Percentage(value)
+public postfix func % (value: Double) -> Percent {
+    Percent(value)
 }
 
-public postfix func % (value: Int) -> Percentage {
-    Percentage(Double(value))
+public postfix func % <Value: BinaryInteger>(value: Value) -> Percent {
+    Percent(value)
 }
 
-extension Percentage {
+extension Percent {
+
+    public static prefix func - (operand: Self) -> Self {
+        Self(-operand.rawValue)
+    }
+}
+
+extension Percent {
 
     public static func / (lhs: Self, rhs: Self) -> Self {
         self.init(fraction: lhs.fraction / rhs.fraction)
@@ -71,17 +72,17 @@ extension Percentage {
 }
 
 #if !hasFeature(Embedded)
-    extension Percentage: Swift::Codable {}
+    extension Percent: Swift::Codable {}
 #endif
 
-extension Percentage: Swift::Comparable {
+extension Percent: Swift::Comparable {
 
     public static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.rawValue < rhs.rawValue
     }
 }
 
-extension Percentage: Swift::CustomStringConvertible {
+extension Percent: Swift::CustomStringConvertible {
 
     public var description: String {
         var number = String(rawValue)
@@ -90,21 +91,21 @@ extension Percentage: Swift::CustomStringConvertible {
     }
 }
 
-extension Percentage: Swift::ExpressibleByFloatLiteral {
+extension Percent: Swift::ExpressibleByFloatLiteral {
 
     public init(floatLiteral value: Double) {
         self.rawValue = value
     }
 }
 
-extension Percentage: Swift::ExpressibleByIntegerLiteral {
+extension Percent: Swift::ExpressibleByIntegerLiteral {
 
     public init(integerLiteral value: Double) {
         self.rawValue = value
     }
 }
 
-extension Percentage: Swift::AdditiveArithmetic {
+extension Percent: Swift::AdditiveArithmetic {
 
     public static var zero: Self { 0 }
 
@@ -125,7 +126,7 @@ extension Percentage: Swift::AdditiveArithmetic {
     }
 }
 
-extension Percentage {
+extension Percent {
 
     public static func * (lhs: Self, rhs: Self) -> Self {
         self.init(fraction: lhs.fraction * rhs.fraction)
@@ -136,9 +137,12 @@ extension Percentage {
     }
 }
 
-extension Percentage: Swift::RawRepresentable {
+extension Percent: Swift::RawRepresentable {
 
     public init(rawValue: Double) {
         self.rawValue = rawValue
     }
 }
+
+@available(*, deprecated, renamed: "Percent")
+public typealias Percentage = Percent
