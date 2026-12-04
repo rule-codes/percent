@@ -70,7 +70,6 @@ extension Percentage {
     }
 }
 
-// Embedded Swift has no Codable.
 #if !hasFeature(Embedded)
     extension Percentage: Swift::Codable {}
 #endif
