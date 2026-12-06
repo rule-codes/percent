@@ -143,6 +143,3 @@ extension Percent: Swift::RawRepresentable {
         self.rawValue = rawValue
     }
 }
-
-@available(*, deprecated, renamed: "Percent")
-public typealias Percentage = Percent

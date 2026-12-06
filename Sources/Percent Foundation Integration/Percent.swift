@@ -10,11 +10,3 @@ extension Percent {
         return formatter.string(for: fraction) ?? description
     }
 }
-
-extension Percent {
-
-    @available(*, deprecated, renamed: "description(locale:)")
-    public func localizedDescription(locale: Locale = .current) -> String {
-        description(locale: locale)
-    }
-}
