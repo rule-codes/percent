@@ -9,4 +9,4 @@ topics:
   - types
 readme:
   family: E
-layer: atoms
+class: atom
