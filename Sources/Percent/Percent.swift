@@ -1,4 +1,4 @@
-public struct Percent: Hashable {
+@frozen public struct Percent: Hashable {
 
     public let rawValue: Double
 
