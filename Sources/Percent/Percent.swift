@@ -39,7 +39,9 @@ extension Percent {
 extension Percent {
 
     public static func random(in range: ClosedRange<Self>) -> Self {
-        self.init(fraction: .random(in: range.lowerBound.fraction...range.upperBound.fraction))
+        let lower: Percent = range.lowerBound
+        let upper: Percent = range.upperBound
+        return self.init(rawValue: .random(in: lower.rawValue...upper.rawValue))
     }
 }
 
