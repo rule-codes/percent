@@ -7,6 +7,7 @@ extension Percent {
         let formatter = NumberFormatter()
         formatter.locale = locale
         formatter.numberStyle = .percent
-        return formatter.string(for: fraction) ?? description
+        guard let text = formatter.string(for: fraction) else { return description }
+        return text
     }
 }

@@ -11,6 +11,8 @@ extension `Percent Tests` {
             #expect(literal == 25%)
             #expect(Percent(fraction: 0.25) == 25%)
             #expect((25%).rawValue == 25)
+            let whole = 25
+            #expect(whole% == 25%)
             for percent in [25%, 12.5%, -3%, 250%] {
                 #expect(percent.fraction == percent.rawValue / 100)
             }
