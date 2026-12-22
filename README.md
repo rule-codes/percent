@@ -4,6 +4,14 @@ Use this package when a value is a percentage, such as a discount, a tax rate or
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/percent", branch: "main")`
+- `.product(name: "Percent", package: "percent")`
+- `.product(name: "Percent Foundation Integration", package: "percent")`
+
 ## Products
 
 - `Percent` (library)
