@@ -21,7 +21,8 @@ let package = Package(
         .target(
             name: "Percent",
             dependencies: [],
-            path: "Sources/Percent"
+            path: "Sources/Percent",
+            linkerSettings: [.linkedLibrary("m", .when(platforms: [.linux]))]
         ),
 
         .target(

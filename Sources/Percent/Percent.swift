@@ -64,8 +64,141 @@ extension Percent {
 
 extension Percent {
 
-    public static func / (lhs: Self, rhs: Self) -> Self {
-        self.init(fraction: lhs.fraction / rhs.fraction)
+    public static func * <Number: BinaryInteger>(lhs: Self, rhs: Number) -> Self {
+        self.init(lhs.rawValue * Double(rhs))
+    }
+
+    public static func * <Number: BinaryFloatingPoint>(lhs: Self, rhs: Number) -> Self {
+        self.init(lhs.rawValue * Double(rhs))
+    }
+
+    public static func * <Number: BinaryInteger>(lhs: Number, rhs: Self) -> Self {
+        self.init(Double(lhs) * rhs.rawValue)
+    }
+
+    public static func * <Number: BinaryFloatingPoint>(lhs: Number, rhs: Self) -> Self {
+        self.init(Double(lhs) * rhs.rawValue)
+    }
+
+    public static func / <Number: BinaryInteger>(lhs: Self, rhs: Number) -> Self {
+        self.init(lhs.rawValue / Double(rhs))
+    }
+
+    public static func / <Number: BinaryFloatingPoint>(lhs: Self, rhs: Number) -> Self {
+        self.init(lhs.rawValue / Double(rhs))
+    }
+
+    public static func / <Number: BinaryInteger>(lhs: Number, rhs: Self) -> Self {
+        self.init(fraction: Double(lhs) / rhs.fraction)
+    }
+
+    public static func / <Number: BinaryFloatingPoint>(lhs: Number, rhs: Self) -> Self {
+        self.init(fraction: Double(lhs) / rhs.fraction)
+    }
+}
+
+extension Percent {
+
+    public init<Value: BinaryInteger>(_ part: Value, of total: Value) {
+        self.init(Double(part) * 100 / Double(total))
+    }
+
+    public init<Value: BinaryFloatingPoint>(_ part: Value, of total: Value) {
+        self.init(Double(part) * 100 / Double(total))
+    }
+
+    public init<Value: BinaryInteger>(from old: Value, to new: Value) {
+        self.init((Double(new) - Double(old)) * 100 / Double(old))
+    }
+
+    public init<Value: BinaryFloatingPoint>(from old: Value, to new: Value) {
+        self.init((Double(new) - Double(old)) * 100 / Double(old))
+    }
+}
+
+extension Percent {
+
+    public func increasing<Value: BinaryInteger>(_ value: Value) -> Value {
+        Value((Double(value) * (100 + rawValue) / 100).rounded())
+    }
+
+    public func increasing<Value: BinaryInteger, ReturnValue: BinaryFloatingPoint>(
+        _ value: Value
+    )
+        -> ReturnValue
+    {
+        ReturnValue(value) * ReturnValue(100 + rawValue) / 100
+    }
+
+    public func increasing<Value: BinaryFloatingPoint>(_ value: Value) -> Value {
+        value * Value(100 + rawValue) / 100
+    }
+
+    public func decreasing<Value: BinaryInteger>(_ value: Value) -> Value {
+        Value((Double(value) * (100 - rawValue) / 100).rounded())
+    }
+
+    public func decreasing<Value: BinaryInteger, ReturnValue: BinaryFloatingPoint>(
+        _ value: Value
+    )
+        -> ReturnValue
+    {
+        ReturnValue(value) * ReturnValue(100 - rawValue) / 100
+    }
+
+    public func decreasing<Value: BinaryFloatingPoint>(_ value: Value) -> Value {
+        value * Value(100 - rawValue) / 100
+    }
+}
+
+extension Percent {
+
+    public func whole<Value: BinaryInteger>(part: Value) -> Value {
+        Value((Double(part) * 100 / rawValue).rounded())
+    }
+
+    public func whole<Value: BinaryInteger, ReturnValue: BinaryFloatingPoint>(
+        part: Value
+    )
+        -> ReturnValue
+    {
+        ReturnValue(part) * 100 / ReturnValue(rawValue)
+    }
+
+    public func whole<Value: BinaryFloatingPoint>(part: Value) -> Value {
+        part * 100 / Value(rawValue)
+    }
+
+    public func original<Value: BinaryInteger>(increased value: Value) -> Value {
+        Value((Double(value) * 100 / (100 + rawValue)).rounded())
+    }
+
+    public func original<Value: BinaryInteger, ReturnValue: BinaryFloatingPoint>(
+        increased value: Value
+    )
+        -> ReturnValue
+    {
+        ReturnValue(value) * 100 / ReturnValue(100 + rawValue)
+    }
+
+    public func original<Value: BinaryFloatingPoint>(increased value: Value) -> Value {
+        value * 100 / Value(100 + rawValue)
+    }
+
+    public func original<Value: BinaryInteger>(decreased value: Value) -> Value {
+        Value((Double(value) * 100 / (100 - rawValue)).rounded())
+    }
+
+    public func original<Value: BinaryInteger, ReturnValue: BinaryFloatingPoint>(
+        decreased value: Value
+    )
+        -> ReturnValue
+    {
+        ReturnValue(value) * 100 / ReturnValue(100 - rawValue)
+    }
+
+    public func original<Value: BinaryFloatingPoint>(decreased value: Value) -> Value {
+        value * 100 / Value(100 - rawValue)
     }
 }
 
@@ -116,11 +249,14 @@ extension Percent: Swift::AdditiveArithmetic {
     }
 }
 
-extension Percent {
+extension Percent: Percent.Operand {}
 
-    public static func * (lhs: Self, rhs: Self) -> Self {
-        self.init(fraction: lhs.fraction * rhs.fraction)
-    }
+public func * <Value: Percent.Operand>(lhs: Value, rhs: Value) -> Percent {
+    Percent(fraction: lhs.fraction * rhs.fraction)
+}
+
+public func / <Value: Percent.Operand>(lhs: Value, rhs: Value) -> Percent {
+    Percent(fraction: lhs.fraction / rhs.fraction)
 }
 
 extension Percent: Swift::RawRepresentable {
