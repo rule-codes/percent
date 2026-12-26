@@ -118,6 +118,14 @@ extension `Percent Tests` {
             #expect(100%.original(decreased: 1.0) == .infinity)
         }
 
+        @Test func `a decrease of a float or into a float keeps its fraction`() {
+            #expect(20%.decreasing(50.0) == 40.0)
+            let less: Double = 10%.decreasing(5)
+            #expect(less == 4.5)
+            let before: Double = 40%.original(decreased: 30)
+            #expect(before == 50.0)
+        }
+
         @Test func `a description has the stated decimals`() {
             let english = Locale(identifier: "en_US")
             let third: Percent = 33.333
